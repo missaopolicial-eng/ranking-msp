@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Missão Serei Policial · De Soldado a Coronel</title>
+<style>
+:root{--ouro:#f2c94c;--ouro2:#d4b055;--esc:#0b0a07;--card:#1a1407;--verde:#34d399;--verm:#ef4444;--azul:#38bdf8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0b0a07;color:#f3efe4;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 50% -120px,#3a2a0a 0%,transparent 70%),repeating-linear-gradient(45deg,#ffffff04 0 2px,transparent 2px 14px);z-index:-1}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 90px}
+/* HUD */
+.hud{position:sticky;top:0;z-index:5;background:#120d03ee;backdrop-filter:blur(8px);border-bottom:2px solid var(--ouro2);margin:0 -14px 12px;padding:10px 14px}
+.hud-r{display:flex;align-items:center;gap:10px}
+.badge{width:46px;height:46px;border-radius:12px;background:linear-gradient(145deg,#f2c94c,#a07a1c);display:flex;align-items:center;justify-content:center;font-size:25px;box-shadow:0 0 0 2px #1a1407,0 0 0 4px var(--ouro2);flex:none}
+.hud .nm{font-weight:800;font-size:16px;line-height:1.1}.hud .lv{font-size:11px;letter-spacing:1.2px;color:var(--ouro2);font-weight:700;text-transform:uppercase}
+.xpb{height:14px;background:#2a2110;border-radius:8px;overflow:hidden;margin-top:6px;position:relative;border:1px solid #4a3b16}
+.xpb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b45309,#f2c94c,#fff3b0);transition:width .7s cubic-bezier(.2,1.4,.4,1);border-radius:8px}
+.xpt{font-size:11px;color:#c9bd98;margin-top:3px;display:flex;justify-content:space-between}
+.snd{background:#2a2110;border:1px solid #4a3b16;color:var(--ouro);border-radius:10px;width:42px;height:42px;font-size:19px;padding:0;flex:none}
+/* mapa */
+.mapa{display:flex;gap:0;align-items:center;overflow-x:auto;padding:10px 2px 14px;margin:0 -2px;scrollbar-width:none}.mapa::-webkit-scrollbar{display:none}
+.nd{flex:none;display:flex;align-items:center}.nd .c{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:#241b0a;border:2px solid #4a3b16;color:#7d7050;font-weight:800;transition:.3s}
+.nd .l{width:16px;height:4px;background:#3a2d10}.nd.done .l{background:var(--verde)}
+.nd.done .c{background:#0f3d2b;border-color:var(--verde);color:#fff}.nd.cur .c{background:var(--ouro);border-color:#fff3b0;color:#1a1407;animation:pulso 1.4s infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 #f2c94c88}50%{box-shadow:0 0 0 9px #f2c94c00}}
+h1{font-size:25px;line-height:1.1;margin:6px 0 4px}h1 b{color:var(--ouro)}.sub{color:#c9bd98;margin:0 0 12px;font-size:14px}
+.intro{background:linear-gradient(145deg,#241a07,#1a1407);border:2px solid var(--ouro2);border-radius:18px;padding:18px;margin:14px 0;text-align:center}
+.intro .big{font-size:56px;animation:flut 2.2s ease-in-out infinite}@keyframes flut{50%{transform:translateY(-8px)}}
+.intro input{width:100%;padding:14px;border-radius:12px;border:2px solid #4a3b16;background:#0f0b04;color:#fff;font-size:17px;text-align:center;margin:10px 0}
+button.bt{cursor:pointer;border:0;border-radius:14px;padding:15px 18px;font-weight:900;font-size:16px;background:linear-gradient(#ffd966,#d4a72c);color:#1a1407;box-shadow:0 5px 0 #8a6a12;width:100%;letter-spacing:.3px;transition:transform .08s,box-shadow .08s}
+button.bt:active{transform:translateY(4px);box-shadow:0 1px 0 #8a6a12}button.bt[disabled]{opacity:.35;box-shadow:none;cursor:not-allowed}
+/* missões */
+.miss{border:2px solid #3a2d10;border-radius:18px;background:var(--card);margin:12px 0;overflow:hidden;transition:.3s}
+.miss.lock{opacity:.5;cursor:pointer}.miss.done{border-color:#1f7a57;background:#0f1f19}
+.miss.cur{border-color:var(--ouro);box-shadow:0 0 0 1px var(--ouro),0 10px 40px #f2c94c22}
+.mh{display:flex;gap:12px;align-items:center;padding:13px}
+.ico{width:48px;height:48px;border-radius:14px;background:#2a2110;display:flex;align-items:center;justify-content:center;font-size:25px;flex:none}
+.done .ico{background:#0f3d2b}.cur .ico{background:linear-gradient(145deg,#ffd966,#b9891c)}
+.mt{font-size:11px;letter-spacing:1.3px;color:var(--ouro2);font-weight:800;text-transform:uppercase}.mn{font-size:17px;font-weight:800;line-height:1.2}
+.xpg{margin-left:auto;font-size:12px;font-weight:800;color:var(--ouro);background:#2a2110;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.mb{padding:0 13px 16px;display:none}.cur .mb{display:block;animation:ent .35s}@keyframes ent{from{opacity:0;transform:translateY(10px)}}
+.steps{margin:4px 0 10px}
+.st{display:flex;gap:12px;align-items:flex-start;background:#120d03;border:2px solid #3a2d10;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;transition:.2s;position:relative;user-select:none}
+.st:hover{border-color:var(--ouro2)}.st .bx{width:28px;height:28px;border-radius:9px;border:3px solid #6b5a2a;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;color:transparent;transition:.2s;margin-top:1px}
+.st.on{border-color:var(--verde);background:#0e2a20}.st.on .bx{background:var(--verde);border-color:var(--verde);color:#04251a;transform:scale(1.15)}
+.st .tx{flex:1;font-size:15px;min-width:0;overflow-wrap:anywhere}.st .xp{position:absolute;right:10px;top:-4px;color:var(--ouro);font-weight:900;pointer-events:none;animation:flo 1s forwards}
+@keyframes flo{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+.alerta{background:#2d2008;border-left:5px solid var(--ouro);padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.links a{background:#241b0a;color:var(--ouro);border:1px solid #4a3b16;border-radius:10px;padding:9px 13px;text-decoration:none;font-weight:700;font-size:14px}
+.quiz{display:none;margin-top:14px;border:2px dashed var(--ouro2);border-radius:16px;padding:14px;background:#1f1708}.quiz.on{display:block;animation:ent .4s}
+.quiz .tt{font-size:11px;letter-spacing:1.4px;color:var(--ouro);font-weight:900;text-transform:uppercase}.quiz .q{font-weight:800;font-size:16px;margin:6px 0 10px}
+.op{display:block;width:100%;text-align:left;background:#120d03;color:#f3efe4;border:2px solid #4a3b16;border-radius:12px;padding:13px;margin:8px 0;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
+.op:hover{border-color:var(--ouro)}.op.ok{background:#0e3a29;border-color:var(--verde)}.op.no{background:#3d1313;border-color:var(--verm);animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.msg{margin-top:8px;font-size:14px;min-height:20px}.msg.no{color:#fca5a5}
+/* overlays */
+.ov{position:fixed;inset:0;background:#000000cc;display:none;align-items:center;justify-content:center;z-index:20;padding:20px;flex-direction:column}
+.ov.on{display:flex}.card{background:linear-gradient(160deg,#2b1f08,#140f04);border:3px solid var(--ouro);border-radius:22px;padding:24px 20px;text-align:center;max-width:380px;width:100%;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+.stamp{display:inline-block;border:4px solid var(--verde);color:var(--verde);font-weight:900;font-size:22px;padding:4px 14px;border-radius:10px;transform:rotate(-6deg);letter-spacing:2px;animation:carimbo .5s .15s both}
+@keyframes carimbo{from{transform:scale(3) rotate(-6deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
+.card .bg{width:96px;height:96px;border-radius:24px;margin:14px auto 8px;background:linear-gradient(145deg,#ffe58a,#a07a1c);display:flex;align-items:center;justify-content:center;font-size:54px;box-shadow:0 0 40px #f2c94caa;animation:giro 1s}
+@keyframes giro{from{transform:rotateY(360deg) scale(.4)}}
+.card h2{margin:4px 0;color:var(--ouro);font-size:24px}.card p{margin:4px 0 14px;color:#e5dcc0;font-size:14px}
+.ganho{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.ganho span{background:#2a2110;border:1px solid #6b5a2a;border-radius:20px;padding:5px 12px;font-weight:900;color:var(--ouro);font-size:14px;animation:ent .5s both}
+.final{display:none;text-align:center;border:3px solid var(--ouro);border-radius:22px;padding:24px 16px;margin:16px 0;background:linear-gradient(160deg,#2b1f08,#140f04)}
+.final .big{font-size:72px}.final h2{color:var(--ouro);margin:4px 0}
+.meds{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.meds span{background:#241b0a;border:1px solid var(--ouro2);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700}
+.wpp{display:block;background:linear-gradient(#34e27a,#1fae55);color:#04230f;border-radius:14px;padding:15px;font-weight:900;text-decoration:none;margin-top:10px;box-shadow:0 5px 0 #127a3a}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2a2110;border:2px solid var(--ouro2);color:#fff;padding:10px 16px;border-radius:12px;z-index:30;display:none;font-weight:700;font-size:14px;max-width:90%;text-align:center}
+.rod{color:#7d7050;font-size:12px;text-align:center;margin-top:22px}.rod a{color:#7d7050}
+.vid{margin:12px 0}.vbtn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:linear-gradient(145deg,#1f2a3a,#10151f);border:2px solid var(--azul);color:#e6f6ff;border-radius:14px;padding:12px;cursor:pointer;font-size:15px}.vbtn .pl{width:46px;height:46px;border-radius:50%;background:var(--azul);color:#04202e;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;padding-left:3px}.vbtn small{color:#9fd4ea}.vfr{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid var(--azul);background:#000}.vfr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:25}
+</style></head><body>
+<canvas id="cf"></canvas>
+<div class="wrap">
+<div class="hud" id="hud" style="display:none">
+ <div class="hud-r"><div class="badge" id="hb">🪖</div>
+  <div style="flex:1"><div class="lv" id="hl">Patente</div><div class="nm" id="hn">Recruta</div>
+   <div class="xpb"><i id="hx"></i></div><div class="xpt"><span id="hxt">0 XP</span><span id="hm">Missão 1/9</span></div></div>
+  <button class="snd" id="snd" title="Som">🔊</button></div>
+ <div class="mapa" id="mapa"></div>
+</div>
+<div id="intro" class="intro"><div class="big">🎖️</div>
+ <h1>De <b>Soldado</b> a <b>Coronel</b></h1>
+ <p class="sub">9 missões rápidas para fazer o seu primeiro acesso do jeito certo. A cada passo você ganha <b>XP</b>, sobe de <b>patente</b> e libera a próxima missão.<br>A primeira qualidade de um policial é a proatividade. Bora?</p>
+ <input id="nome" placeholder="Seu nome, recruta" maxlength="30" autocomplete="off">
+ <button class="bt" id="ok">▶ INICIAR MISSÃO 1</button></div>
+<div id="lista"></div>
+<div class="final" id="final"><div class="big">👑</div><h2 id="ft"></h2><p>Você cumpriu as 9 missões do primeiro acesso. Agora é só aguardar o seu cronograma definitivo e seguir as aulas do "Comece por aqui".</p>
+ <div class="meds" id="meds"></div><a class="wpp" id="fw" target="_blank" rel="noopener">📲 AVISAR A EQUIPE: VIREI CORONEL!</a></div>
+<div class="rod">Seu progresso fica salvo neste aparelho. <a href="#" id="reset">Recomeçar</a></div>
+</div>
+<div class="ov" id="ov"><div class="card" id="cd"></div></div>
+<div class="toast" id="ts"></div>
+<script>
+const V1="https://youtu.be/xUzZ-tmGwBU",V2="https://youtu.be/yxv64xXdsFU",PDF="https://drive.google.com/file/d/1S7su-PjZjS6sxmqR3gDcR8sWAXGj3ozm/view";
+const WPP="https://wa.me/5561981921535";
+const M=[
+{p:"Soldado",i:"🪖",n:"Acessar a plataforma",pa:["Abra o link oficial: <b>missaopolicial.plataformatutory.com.br/login</b>","Salve nos <b>favoritos</b> do navegador. Links antigos de mensagens ou e-mails podem estar desatualizados.","Como é o seu primeiro acesso, não preencha a entrada: clique em <b>Criar conta</b> (embaixo do botão azul)."],al:"Dica: se der erro no acesso, é sempre por esse link.",l:[["Abrir a plataforma","https://missaopolicial.plataformatutory.com.br/login"],["Ver no vídeo 1",V1]],c:"Entrei no link oficial e salvei nos favoritos.",q:"Qual é o endereço OFICIAL para acessar a plataforma?",o:["missaopolicial.plataformatutory.com.br/login","Qualquer link antigo que recebi por e-mail","O link de uma aula que um colega me mandou"],r:0,h:"Releia o passo 1 do guia: o link oficial termina em /login."},
+{p:"Cabo",i:"🔰",n:"Criar a sua conta",pa:["Preencha <b>nome completo</b>, <b>e-mail</b> e crie uma <b>senha</b> (anote em lugar seguro).","Marque a caixinha dos Termos e clique em <b>Criar conta</b>."],al:"ATENÇÃO: use <b>exatamente o mesmo e-mail da compra</b>. É por ele que o curso é liberado. Outro e-mail = curso não aparece.",l:[["Ver no vídeo 1",V1]],c:"Criei a minha conta com o e-mail da compra.",q:"Qual e-mail você deve usar para criar a conta?",o:["O mesmo e-mail que usei na compra","Qualquer e-mail que eu quiser","O e-mail de um amigo"],r:0,h:"É a dúvida que mais gera suporte: o e-mail precisa ser o da compra."},
+{p:"Sargento",i:"🎯",n:"Abrir o seu curso",pa:["No menu de cima, clique em <b>Cursos</b> e depois em <b>Meus cursos</b>.","Procure <b>Missão Serei Policial – Mentoria MSP</b> e clique nele."],al:"",l:[["Ver no vídeo 1",V1]],c:"Abri o curso Missão Serei Policial – Mentoria MSP.",q:"Onde fica o seu curso depois de entrar?",o:["Cursos > Meus cursos > Missão Serei Policial – Mentoria MSP","Em Questões > Simulados","No Mural, sem precisar clicar em nada"],r:0,h:"Veja o passo 3 do guia: Cursos > Meus cursos."},
+{p:"Subtenente",i:"🛡️",n:"Iniciar a mentoria",pa:["Na tela do curso, no quadro azul <b>Mentoria</b>, clique em <b>Iniciar mentoria</b>."],al:"Não pule esta etapa.",l:[["Ver no vídeo 1",V1]],c:"Cliquei em Iniciar mentoria.",q:"O que o botão azul \"Iniciar mentoria\" cria?",o:["O meu cronograma provisório","A minha nota final","Um novo login"],r:0,h:"Revise o passo 4: ele cria o cronograma provisório."},
+{p:"Tenente",i:"📋",n:"Preencher o formulário",pa:["Role até o <b>Mural de Avisos</b> do curso.","Abra o aviso com a palavra <b>FORMULÁRIO</b>, clique no link, preencha tudo com atenção e envie."],al:"Sem o formulário, o seu cronograma oficial NÃO é criado.",l:[["Ver no vídeo 1",V1]],c:"Preenchi e enviei o formulário.",q:"O que acontece se você NÃO preencher o formulário?",o:["O cronograma oficial não é criado","Nada, é opcional","Eu perco o acesso ao curso"],r:0,h:"Passo 5: sem o formulário, o cronograma oficial não é criado."},
+{p:"Capitão",i:"📡",n:"Conhecer os canais de suporte",pa:["No Mural de Avisos, abra o aviso <b>Canais de suporte da Mentoria Individual MSP</b>.","Entre no <b>Grupo Plantão de Dúvidas</b> (dúvidas do dia a dia) e veja o <b>Suporte Administrativo</b> (cronograma, pausa, renovação, acessos e pagamentos).","Antes de chamar, abra o último \"Clique aqui\" do aviso: as principais dúvidas já estão respondidas."],al:"",l:[["Ver no vídeo 2",V2]],c:"Abri o aviso de canais de suporte e entrei no grupo.",q:"Qual é o horário do Suporte Administrativo?",o:["Segunda a sexta, 10h às 18h, resposta em até 48 horas úteis","Todos os dias, 24 horas","Só aos finais de semana"],r:0,h:"Passo 6: segunda a sexta, 10h às 18h, resposta em até 48 horas úteis."},
+{p:"Major",i:"📘",n:"Ler o Manual do Aluno",pa:["Abra o <b>Manual do Aluno MSP</b> (perguntas frequentes) e veja as 13 dúvidas mais comuns.","Leia o aviso do topo sobre o link oficial."],al:"Link da aula deu erro ou te levou para outra página? 1º faça login na plataforma. 2º clique no link de novo.",l:[["Ver no vídeo 2",V2],["Abrir o PDF do guia",PDF]],c:"Abri e li o Manual do Aluno.",q:"O link de uma aula deu erro. O que você faz?",o:["Faço login na plataforma e clico no link de novo","Mando mensagem para o suporte na hora","Desisto da aula"],r:0,h:"Passo 7: 1º login na plataforma, 2º clicar no link de novo."},
+{p:"Tenente-Coronel",i:"🎓",n:"Assistir o \"Comece por aqui\"",pa:["No seu curso, abra a aba <b>Aulas</b>. O primeiro módulo é <b>Boas-vindas – Mentoria MSP (Comece por aqui!)</b>.","Assista a <b>Aula 01 Mentalidade</b>, <b>Aula 02 Metodologia</b> e ao <b>Guia Completo da Plataforma</b>."],al:"É imprescindível. Enquanto o seu cronograma não fica pronto, comece por aqui.",l:[["Ver no vídeo 2",V2]],c:"Assisti as Aulas 01, 02 e o Guia da Plataforma.",q:"Em qual aba do curso fica o módulo \"Comece por aqui\"?",o:["Aulas","Questões","Mural"],r:0,h:"Passo 8: aba Aulas, primeiro módulo."},
+{p:"Coronel",i:"🏆",n:"Aprender a estudar e a fazer questões",pa:["Assista à <b>Aula 04 Meta de Estudo</b> (a mais importante: ensina como estudar).","Depois a <b>Aula 05 Meta de Exercícios</b> (como fazer as questões) e a <b>Aula 06 Leitura de Lei Seca</b>.","As aulas de <b>revisão</b> e o <b>Caderno de Erros</b> são liberados depois de <b>7 dias</b>."],al:"",l:[["Ver no vídeo 2",V2]],c:"Assisti as Aulas 04, 05 e 06.",q:"Quando são liberadas as aulas de revisão e o Caderno de Erros?",o:["Depois de 7 dias","Na hora da compra","Só depois de 6 meses"],r:0,h:"Passo 8: liberadas depois de 7 dias."}];
+const YV1="xUzZ-tmGwBU",YV2="yxv64xXdsFU";
+const VD=[[YV1,8,23],[YV1,23,53],[YV1,53,63],[YV1,63,71],[YV1,71,82],[YV2,0,55],[YV2,55,120],[YV2,128,149],[YV2,149,170]];
+const K="msp_game_v2";let S=JSON.parse(localStorage.getItem(K)||'{"n":"","d":0,"xp":0,"st":{},"err":0,"snd":1,"vx":[]}');
+if(!S.vx)S.vx=[];const $=id=>document.getElementById(id);const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const XPS=10,XPQ=30,XPB=20;
+/* ---------- sons ---------- */
+let AC;function ac(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return AC}
+function tone(f,t,d,ty,v,dl){const a=ac();if(!a||!S.snd)return;const o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.value=f;const s=a.currentTime+(dl||0);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.18,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.02)}
+const SND={
+ tick(){tone(660,0,.08,'square',.08);tone(990,0,.12,'square',.08,.06)},
+ xp(){[523,659,784].forEach((f,i)=>tone(f,0,.14,'triangle',.14,i*.07))},
+ unlock(){[392,523,659,784,1047].forEach((f,i)=>tone(f,0,.18,'triangle',.15,i*.06))},
+ ok(){[523,659,784,1047].forEach((f,i)=>tone(f,0,.2,'square',.1,i*.09))},
+ bad(){tone(180,0,.25,'sawtooth',.16);tone(130,0,.3,'sawtooth',.16,.12)},
+ lock(){tone(200,0,.12,'square',.1)},
+ level(){[523,523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,0,i>5?.35:.14,'square',.11,i*.12));[262,330,392,523].forEach((f,i)=>tone(f,0,.5,'triangle',.12,.9+i*.02))},
+ final(){[523,659,784,1047,784,1047,1319,1047,1319,1568].forEach((f,i)=>tone(f,0,.2,'square',.1,i*.11));[262,392,523,659,784].forEach((f,i)=>tone(f,0,.9,'triangle',.12,1.2+i*.01))}};
+function snd(n){try{SND[n]()}catch(e){}}function vib(p){try{S.snd&&navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+/* ---------- confete ---------- */
+const cv=$('cf'),cx=cv.getContext('2d');let P=[];
+function rz(){cv.width=innerWidth;cv.height=innerHeight}rz();addEventListener('resize',rz);
+function confete(n,y){for(let i=0;i<n;i++)P.push({x:innerWidth/2,y:y||innerHeight*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,r:4+Math.random()*6,c:['#f2c94c','#34d399','#38bdf8','#f472b6','#fff'][i%5],l:90+Math.random()*50,a:Math.random()*6});if(P.length==n)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.99;p.l--;p.a+=.2;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});P=P.filter(p=>p.l>0&&p.y<cv.height+20);if(P.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
+function toast(t){const e=$('ts');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+function sk(i){return S.st['m'+i]||(S.st['m'+i]=[])}
+function addXP(n){S.xp+=n;save()}
+function render(){
+ const d=S.d,t=M.length,pl=!!S.n;
+ $('intro').style.display=pl?'none':'block';$('hud').style.display=pl?'block':'none';
+ const cur=Math.min(d,t-1),tot=t*(M[0].pa.length*0+1);
+ const maxXP=M.reduce((a,m)=>a+m.pa.length*XPS+XPQ+XPB+5,0);
+ $('hb').textContent=d>=t?'👑':(d?M[d-1].i:'🪖');
+ $('hl').textContent='Patente atual';$('hn').textContent=d>=t?'Coronel '+S.n:(d?M[d-1].p:'Recruta')+' '+S.n;
+ $('hx').style.width=Math.min(100,S.xp/maxXP*100)+'%';$('hxt').textContent='⚡ '+S.xp+' XP';$('hm').textContent=d>=t?'Missões 9/9':'Missão '+(d+1)+'/'+t;
+ $('snd').textContent=S.snd?'🔊':'🔇';
+ $('mapa').innerHTML=M.map((m,i)=>`<div class="nd ${i<d?'done':(i==d?'cur':'')}"><div class="c">${i<d?'✓':(i==d?m.i:'🔒')}</div>${i<t-1?'<div class="l"></div>':''}</div>`).join('');
+ const L=$('lista');L.innerHTML='';
+ if(pl)M.forEach((m,i)=>{
+  const stt=i<d?'done':(i==d?'cur':'lock'),ck=sk(i);
+  const e=document.createElement('div');e.className='miss '+stt;e.id='m'+i;
+  e.innerHTML=`<div class="mh"><div class="ico">${stt=='done'?'✅':(stt=='lock'?'🔒':m.i)}</div><div style="flex:1"><div class="mt">Missão ${i+1} · ${m.p}</div><div class="mn">${m.n}</div></div><div class="xpg">+${m.pa.length*XPS+XPQ} XP</div></div>`+
+  (stt=='cur'?`<div class="mb"><div class="steps">${m.pa.map((x,j)=>`<div class="st ${ck.includes(j)?'on':''}" data-j="${j}"><div class="bx">✓</div><div class="tx">${x}</div></div>`).join('')}</div>
+  ${m.al?'<div class="alerta">'+m.al+'</div>':''}<div class="links">${m.l.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</div>
+  <div class="vid" id="vd"><button class="vbtn" id="vb"><span class="pl">▶</span><span><b>🎬 Veja como se faz (${VD[i][2]-VD[i][1]} s)</b><br><small>${S.vx.includes(i)?'Toque para rever':'Toque para assistir e ganhar +5 XP'}</small></span></button></div>
+  <div class="quiz ${ck.length==m.pa.length?'on':''}" id="qz"><div class="tt">⚔️ Prova de fogo</div><div class="q">${m.q}</div>${m.o.map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join('')}<div class="msg" id="mg"></div></div>
+  ${ck.length==m.pa.length?'':'<div class="sub" style="text-align:center;margin-top:10px">Toque em cada passo quando fizer. Ao completar todos, a Prova de fogo aparece. 🔥</div>'}</div>`:'');
+  if(stt=='lock')e.onclick=()=>{snd('lock');vib(60);toast('🔒 Cumpra a missão atual para liberar esta.')};
+  L.appendChild(e)});
+ document.querySelectorAll('.st').forEach(el=>el.onclick=()=>{const j=+el.dataset.j,c=sk(S.d),m=M[S.d];if(c.includes(j))return;c.push(j);addXP(XPS);snd('tick');vib(20);
+  el.classList.add('on');const x=document.createElement('div');x.className='xp';x.textContent='+'+XPS+' XP';el.appendChild(x);
+  $('hx').style.width=Math.min(100,S.xp/maxXP*100)+'%';$('hxt').textContent='⚡ '+S.xp+' XP';
+  if(c.length==m.pa.length){setTimeout(()=>{snd('unlock');vib([30,40,30]);render();setTimeout(()=>{const q=$('qz');q&&q.scrollIntoView({behavior:'smooth',block:'center'})},50);toast('🔥 Prova de fogo liberada!')},350)}else save()});
+ document.querySelectorAll('.op').forEach(b=>b.onclick=()=>{const m=M[S.d];
+  if(+b.dataset.j==m.r){document.querySelectorAll('.op').forEach(x=>x.disabled=true);b.classList.add('ok');snd('ok');vib(40);S.curErr=S.curErr||0;const bonus=S.curErr==0?XPB:0;addXP(XPQ+bonus);setTimeout(()=>concluir(bonus),550)}
+  else{b.classList.add('no');b.disabled=true;S.err++;S.curErr=(S.curErr||0)+1;save();snd('bad');vib([80,40,80]);$('mg').className='msg no';$('mg').textContent='❌ Não foi dessa vez. '+m.h}});
+document.querySelectorAll('#vb').forEach(b=>b.onclick=()=>{const i=S.d,v=VD[i];$('vd').innerHTML=`<div class="vfr"><iframe src="https://www.youtube.com/embed/${v[0]}?start=${v[1]}&end=${v[2]}&autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  if(!S.vx.includes(i)){S.vx.push(i);addXP(5);snd('xp');vib(25);toast('🎬 +5 XP por assistir!');$('hx').style.width=Math.min(100,S.xp/maxXP*100)+'%';$('hxt').textContent='⚡ '+S.xp+' XP'}});
+ $('final').style.display=d>=t?'block':'none';
+ if(d>=t){$('ft').textContent='Coronel '+S.n+'!';$('fw').href=WPP+'?text='+encodeURIComponent('Fala, Vitor! Aqui é '+S.n+'. Cumpri as 9 missões do primeiro acesso e virei Coronel!');
+  $('meds').innerHTML='<span>🎖️ 9 missões</span><span>⚡ '+S.xp+' XP</span>'+(S.err==0?'<span>🎯 Sem erros</span>':'<span>📚 '+S.err+' erro(s) corrigido(s)</span>')+'<span>🔥 Proativo</span>'}}
+function goCur(){setTimeout(()=>{const e=$('m'+S.d);if(e)window.scrollTo({top:e.offsetTop-150,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})},120)}
+function concluir(bonus){const m=M[S.d],fim=S.d+1>=M.length;
+ const g=[`+${m.pa.length*XPS} XP passos`,`+${XPQ} XP prova`].concat(bonus?[`+${bonus} XP sem erros 🎯`]:[]);
+ $('cd').innerHTML=`<div class="stamp">MISSÃO CUMPRIDA</div><div class="bg">${m.i}</div><h2>${fim?'VOCÊ VIROU CORONEL!':'Promovido a '+m.p+'!'}</h2><p>${fim?'Todas as 9 missões cumpridas. Você é um exemplo de proatividade.':'Missão '+(S.d+1)+' concluída. A próxima já está liberada.'}</p><div class="ganho">${g.map((x,i)=>`<span style="animation-delay:${.3+i*.2}s">${x}</span>`).join('')}</div><button class="bt" id="nx">${fim?'👑 VER MINHA PATENTE':'➡ PRÓXIMA MISSÃO'}</button>`;
+ $('ov').classList.add('on');snd(fim?'final':'level');vib([60,40,60,40,120]);confete(fim?260:140);if(fim)setTimeout(()=>confete(160),700);
+ $('nx').onclick=()=>{S.d++;S.curErr=0;save();$('ov').classList.remove('on');render();goCur();snd('xp')}}
+$('ok').onclick=()=>{const n=$('nome').value.trim();if(!n){$('nome').focus();toast('Digite o seu nome para começar');return}S.n=n.split(/\s+/)[0];S.n=S.n[0].toUpperCase()+S.n.slice(1).toLowerCase();save();snd('level');vib(60);confete(80);render()};
+$('snd').onclick=()=>{S.snd=S.snd?0:1;save();render();if(S.snd)snd('tick')};
+$('reset').onclick=e=>{e.preventDefault();if(confirm('Recomeçar do Soldado?')){S={n:S.n,d:0,xp:0,st:{},err:0,snd:S.snd,vx:[]};save();render()}};
+render();if(S.d>0&&S.n)goCur();
+</script></body></html>
