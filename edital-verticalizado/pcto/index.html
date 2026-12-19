@@ -2331,5 +2331,11 @@ function init() {
 }
 init();
 </script>
-</body>
+<script>/* Uso do verticalizado: so para quem se cadastrou e aceitou (lead salvo neste aparelho). */
+(function(){try{var L=JSON.parse(localStorage.getItem("pcto_lead")||"null");if(!L||!L.id)return;var ult=null;
+function env(abriu){var t=0,c=0;EDITAL.forEach(function(d){var s=getDiscStats(d);t+=s.totalTopicos;c+=s.concluidos});
+var q=Number(document.getElementById("ps-tot").textContent)||0,h=historico.reduce(function(s,r){return s+(r.horas||0)},0),k=[c,q,h].join();
+if(!abriu&&k===ult)return;ult=k;fetch("https://script.google.com/macros/s/AKfycbyocL28e1pqZNyEv8dUXh2oHFFkruJ9WeJQ6odvWCCL6qCQGoJR2Wm5riJlA3SKBkT1/exec",{method:"POST",keepalive:true,body:JSON.stringify({conc:"pcto",tipo:"uso",id:L.id,abriu:abriu?1:0,top:c,tot:t,q:q,h:h})}).catch(function(){})}
+setTimeout(function(){env(1)},2500);setInterval(function(){env(0)},180000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&ult!==null)env(0)})}catch(e){}})();
+</script></body>
 </html>
