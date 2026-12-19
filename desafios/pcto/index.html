@@ -34,7 +34,7 @@ input:not([type=checkbox]){width:100%;padding:14px;border-radius:10px;border:1px
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}.hp{position:absolute;left:-9999px}
 .btn{display:block;width:100%;border:0;border-radius:10px;padding:17px 20px;background:var(--gold);color:var(--on);font:800 17px/1.3 Manrope,sans-serif;text-align:center;text-decoration:none;cursor:pointer;margin-top:18px}.btn:hover{background:var(--hi)}.btn[disabled]{opacity:.6}
 .btn.sec2{background:transparent;color:var(--hi);border:1px solid var(--gold)}.btn.zap{background:#1f9150;color:#fff}
-.err{color:var(--down);font-weight:700;font-size:15px;min-height:24px;margin-top:8px}
+.cf{color:var(--fg);font-weight:500}.cf b{color:var(--hi);white-space:nowrap}.err{color:var(--down);font-weight:700;font-size:15px;min-height:24px;margin-top:8px}
 .barras{margin:30px 0 0;padding:0;list-style:none}.barras li{display:grid;grid-template-columns:230px 1fr 34px;gap:14px;align-items:center;padding:7px 0;font-size:15px}
 .barras .t{height:18px}.barras i{display:block;height:100%;background:#6f5a2a;border-radius:0 4px 4px 0}.barras .top i{background:var(--hi)}.barras .top{font-weight:800}.barras .num{text-align:right}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:30px}.tres p{color:var(--muted);margin-top:8px}.tres>div{border-top:2px solid var(--gold);padding-top:14px}
@@ -52,7 +52,7 @@ table{width:100%;border-collapse:collapse;margin-top:20px}td,th{padding:12px 10p
 <main id="lp">
 <section class="hero"><div class="w"><div>
  <h1>Polícia Civil do Tocantins abriu <span class="g">323 vagas</span> de investigador</h1>
- <p class="sub">O edital saiu em 18 de dezembro. Responda 5 perguntas e receba grátis o edital verticalizado e a divisão do seu estudo até a prova.</p>
+ <p class="sub">O edital saiu em 18 de dezembro. Responda 7 perguntas rápidas e receba grátis o edital verticalizado e a divisão do seu estudo até a prova.</p>
  <dl class="fatos"><div><dt>Salário</dt><dd>R$ 7.917,97</dd></div><div><dt>Vagas</dt><dd>323</dd></div><div><dt>Data da prova</dt><dd>25/04/2027</dd></div><div><dt>Requisitos</dt><dd>Superior + CNH B</dd></div></dl>
  <p class="conta">Faltam <b id="dias"></b> dias para a prova. Inscrições de 11/01 a 01/02/2027.</p>
 </div><div class="form" id="form" aria-live="polite"></div></div></section>
@@ -88,44 +88,88 @@ table{width:100%;border-collapse:collapse;margin-top:20px}td,th{padding:12px 10p
 var API="https://script.google.com/macros/s/AKfycbyocL28e1pqZNyEv8dUXh2oHFFkruJ9WeJQ6odvWCCL6qCQGoJR2Wm5riJlA3SKBkT1/exec",VERT="../../edital-verticalizado/pcto/",ZAP="5561991847910";
 var MAT=[["Informática",17],["Língua Portuguesa",10],["Matemática e Raciocínio Lógico",10],["Direito Penal",5],["Direito Processual Penal",5],["Direito Constitucional",5],["Direito Administrativo",5],["Direitos Humanos",5],["Contabilidade Geral",5],["Estatística",5],["Legislação Especial",4],["História e Geografia do TO",4]];
 var PERG=[
- {k:"fase",t:"Em que fase você está?",o:[["zero","Começando do zero"],["outro","Já estudo para outro concurso"],["pcto","Já estudava para a PCTO"]]},
- {k:"horas",t:"Quanto tempo você tem por dia?",o:[["1","Cerca de 1 hora"],["2","Cerca de 2 horas"],["3","Cerca de 3 horas"],["4","4 horas ou mais"]]},
+ {k:"fase",t:"Há quanto tempo você estuda para concurso?",o:[["zero","Ainda não comecei"],["ate6","Menos de 6 meses"],["ate12","De 6 meses a 1 ano"],["mais12","Mais de 1 ano"]]},
+ {k:"trab",t:"Você trabalha hoje?",o:[["dia","Sim, o dia todo"],["escala","Sim, meio período ou por escala"],["nao","Não trabalho no momento"]]},
+ {k:"horas",t:"Quanto tempo você consegue estudar por dia?",o:[["1","Cerca de 1 hora"],["2","Cerca de 2 horas"],["3","Cerca de 3 horas"],["4","4 horas ou mais"]]},
  {k:"dif",t:"Qual é a sua maior dificuldade?",o:[["info","Informática"],["exatas","Exatas: raciocínio lógico, estatística e contabilidade"],["dir","Direito"],["port","Português e redação"],["const","Manter a constância"]]},
- {k:"sup","t":"Você já tem nível superior?",o:[["sim","Sim, concluído"],["curso","Estou cursando"],["nao","Ainda não"]]},
- {k:"prep",t:"Como você quer se preparar?",o:[["mentoria","Com acompanhamento. Quero conhecer a mentoria"],["decidindo","Ainda estou decidindo"],["sozinho","Por conta própria"]]}];
+ {k:"medo",t:"Qual é o seu maior medo?",o:[["prazo","Não dar tempo de estudar até a prova"],["reprovar","Estudar muito e não passar"],["perdido","Estudar errado e perder tempo"],["rotina","Não dar conta com trabalho e família"],["taf","Reprovar no teste físico"]]},
+ {k:"sup",t:"Você já tem nível superior?",o:[["sim","Sim, concluído"],["curso","Estou cursando"],["nao","Ainda não"]]},
+ {k:"prep",t:"Quando você quer começar a sua preparação?",o:[["agora","Agora. Quero acompanhamento"],["janeiro","Em janeiro"],["pesquisa","Ainda estou pesquisando"],["sozinho","Vou estudar por conta própria"]]}];
+/* Regras iguais na pagina e no Apps Script. Devolvem "" quando esta certo ou a mensagem de erro. */
+function nomeLimpo(v) { return String(v || '').replace(/[’`´]/g, "'").replace(/\s+/g, ' ').trim(); }
+function erroNome(v) {
+  var n = nomeLimpo(v), s = n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), p = s.split(' ').filter(function (x) { return !/^(de|da|do|das|dos|e|di|del|von|van)$/.test(x); });
+  if (!s) return 'Escreva o seu nome e sobrenome.';
+  if (!/^[a-z' -]+$/.test(s)) return 'Use só letras no nome.';
+  if (p.length < 2) return 'Escreva o nome e o sobrenome.';
+  if (p.some(function (x) { return x.length < 2; })) return 'Escreva o sobrenome completo, sem abreviar.';
+  var falso = /(.)\1\1|asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|zxcv|xcvb|abcd|[^aeiouy' -]{6}/.test(s) || p[0] === p[1] ||
+    p.some(function (x) { return (x.length > 2 && !/[aeiouy]/.test(x)) || /^(teste?s?|testando|fulan[oa]|ciclan[oa]|sicran[oa]|beltran[oa]|nome|sobrenome|alun[oa]|concurseir[oa]|ninguem|anonim[oa]|admin|usuari[oa]|policial|lead|quero|nao|sim|bla|blabla|lala|haha|kkk|xxx)$/.test(x); });
+  return falso ? 'Esse nome não parece real. Use o seu nome verdadeiro.' : '';
+}
+function zapLimpo(v) { var z = String(v || '').replace(/\D/g, '').replace(/^0+/, ''); return z.length > 11 && z.slice(0, 2) === '55' ? z.slice(2) : z; }
+function erroZap(v) {
+  var z = zapLimpo(v), n = z.slice(3), ddd = ' 11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99 ';
+  if (!z) return 'Escreva o seu WhatsApp com DDD.';
+  if (z.length < 11) return 'Faltam números. Use DDD e o 9 na frente, como (63) 99999-0000.';
+  if (z.length > 11) return 'Tem número sobrando. Confira o WhatsApp.';
+  if (ddd.indexOf(' ' + z.slice(0, 2) + ' ') < 0) return 'O DDD ' + z.slice(0, 2) + ' não existe. Confira.';
+  if (z[2] !== '9') return 'Celular começa com 9 depois do DDD.';
+  var dif = n.split('').filter(function (x, i, a) { return a.indexOf(x) === i; }).length;
+  if (dif < 3 || /(\d)\1{5}/.test(n) || /^(\d\d)\1{3}$|^(\d{4})\2$/.test(n) || '01234567890'.indexOf(n) >= 0 || '09876543210'.indexOf(n) >= 0) return 'Esse número não parece real. Use o seu WhatsApp.';
+  return '';
+}
+
 var BL=[["info","Informática",17],["exatas","Raciocínio lógico, estatística e contabilidade",20],["dir","Direito: Penal, Processual, Constitucional e Administrativo",20],["port","Português",10],["local","Direitos Humanos, leis da Polícia Civil e Tocantins",13]];
 var $=function(s){return document.querySelector(s)},esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 function get(k){try{return JSON.parse(localStorage.getItem("pcto_"+k))}catch(e){return null}}function set(k,v){try{v==null?localStorage.removeItem("pcto_"+k):localStorage.setItem("pcto_"+k,JSON.stringify(v))}catch(e){}}
 function dias(){return Math.max(0,Math.ceil((new Date("2027-04-25T00:00:00-03:00")-Date.now())/864e5))}
 $("#dias").textContent=dias();
 $("#barras").innerHTML=MAT.map(function(m,i){return'<li'+(i?'':' class="top"')+'><span>'+m[0]+'</span><span class="t"><i style="width:'+(m[1]/17*100)+'%"></i></span><span class="num">'+m[1]+'</span></li>'}).join("");
-var q=new URLSearchParams(location.search),origem=(q.get("o")||q.get("utm_source")||"direto").slice(0,40),R={},passo=0,A=get("lead");
+var q=new URLSearchParams(location.search),R={},passo=0,A=get("lead");
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function envia(p){if(!API)return Promise.reject();return fetch(API,{method:"POST",body:JSON.stringify(p)}).then(function(r){return r.text()}).then(function(t){if(t.trim()!=="ok")throw 0;set("fila",null)})}
+/* UTM: guarda a primeira e a ultima origem neste aparelho. Visita direta nao apaga a ultima campanha. */
+var UT=(function(){var K=["source","medium","campaign","content","term"],u={},tem=0,o=(q.get("o")||"").split("-"),h="";
+ K.forEach(function(k){var v=(q.get("utm_"+k)||"").replace(/\s+/g," ").trim().slice(0,100);if(v)tem=1;u[k]=v});
+ if(!u.source&&o[0]){u.source=o.shift();u.medium=u.medium||o.join("-");tem=1}
+ try{h=document.referrer?new URL(document.referrer).hostname.replace(/^(www|l|lm|m)\./,""):""}catch(e){}
+ if(h&&h!==location.hostname&&!u.source){u.source=h;u.medium=u.medium||"referencia";tem=1}
+ ["fbclid","gclid","ttclid"].forEach(function(k){if(q.get(k)&&!u.clique)u.clique=(k+":"+q.get(k)).slice(0,190)});
+ var ult=get("utm");if(tem){if(!u.source)u.source="sem-source";set("utm",u)}else if(ult)u=ult;else u.source="direto";
+ if(!get("utm1"))set("utm1",[u.source,u.medium,u.campaign].filter(Boolean).join(" / ")+" em "+new Date().toLocaleDateString("pt-BR"));
+ var ses="pcto_v_"+K.map(function(k){return u[k]}).join("|"),nova=1;try{nova=!sessionStorage.getItem(ses);sessionStorage.setItem(ses,"1")}catch(e){}
+ if(nova){set("visitas",(get("visitas")||0)+1);if(API)fetch(API,{method:"POST",keepalive:true,body:JSON.stringify({conc:"pcto",tipo:"visita",utm:u})}).catch(function(){})}
+ return u})();
 function desenha(foco){var f=$("#form"),n=PERG.length+1,h='<div class="prog"><i style="width:'+((passo+1)/n*100)+'%"></i></div>';
  if(passo<PERG.length){var p=PERG[passo];h+='<h2 tabindex="-1">'+p.t+'</h2><div class="ops">'+p.o.map(function(o){return'<button type="button" class="op" data-v="'+o[0]+'" aria-pressed="'+(R[p.k]===o[0])+'">'+o[1]+'</button>'}).join("")+'</div>'}
- else h+='<h2 tabindex="-1">Para quem eu libero?</h2><form id="fc" novalidate><label for="nome">Nome</label><input id="nome" autocomplete="name" maxlength="60"><label for="zap">WhatsApp com DDD</label><input id="zap" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20"><label for="cid">Cidade e estado</label><input id="cid" maxlength="60"><input class="hp" id="site" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="ac"><input type="checkbox" id="ok"><span>Aceito receber o material e o contato da MSP no WhatsApp sobre a PCTO, e que a equipe acompanhe o meu progresso no edital verticalizado.</span></label><div class="err" id="er" role="alert"></div><button class="btn" id="env">Liberar meu edital verticalizado</button></form>';
+ else h+='<h2 tabindex="-1">Para quem eu libero?</h2><form id="fc" novalidate><label for="nome">Nome e sobrenome</label><input id="nome" autocomplete="name" maxlength="60" aria-describedby="er"><label for="zap">WhatsApp com DDD</label><input id="zap" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="19" placeholder="(63) 9" aria-describedby="er"><label for="cid">Cidade e estado (opcional)</label><input id="cid" maxlength="60"><input class="hp" id="site" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="ac"><input type="checkbox" id="ok"><span>Aceito receber o material e o contato da MSP no WhatsApp sobre a PCTO, e que a equipe acompanhe o meu progresso no edital verticalizado.</span></label><div class="err" id="er" role="alert"></div><button class="btn" id="env">Liberar meu edital verticalizado</button></form>';
  if(passo)h+='<button type="button" class="volta" id="vt">Voltar</button>';f.innerHTML=h;if(foco)f.querySelector("h2").focus({preventScroll:true});
  f.onclick=function(e){var b=e.target.closest(".op");if(b){R[PERG[passo].k]=b.dataset.v;passo++;desenha(1)}else if(e.target.id==="vt"){passo--;desenha(1)}};
- if($("#fc"))$("#fc").onsubmit=manda}
-function manda(e){e.preventDefault();var er=$("#er"),z=$("#zap").value.replace(/\D/g,"").replace(/^0+/,"");if(z.length>11&&z.slice(0,2)==="55")z=z.slice(2);
- if($("#nome").value.trim().length<2){er.textContent="Escreva o seu nome.";$("#nome").focus();return}
- if(!/^[1-9]{2}9?\d{8}$/.test(z)){er.textContent="Confira o WhatsApp: DDD e número.";$("#zap").focus();return}
+ if($("#fc")){CONF="";$("#fc").onsubmit=manda;$("#zap").oninput=function(){var z=zapLimpo(this.value).slice(0,11);if(this.selectionStart===this.value.length)this.value=z.length>7?fone(z):z.length>2?"("+z.slice(0,2)+") "+z.slice(2):z;CONF="";$("#er").textContent="";$("#env").textContent="Liberar meu edital verticalizado"};$("#nome").oninput=function(){$("#er").textContent=""}}}
+function fone(z){return"("+z.slice(0,2)+") "+z.slice(2,7)+"-"+z.slice(7)}
+var CONF="";
+function manda(e){e.preventDefault();var er=$("#er"),z=zapLimpo($("#zap").value),m=erroNome($("#nome").value);
+ if(m){er.textContent=m;$("#nome").focus();return}
+ m=erroZap(z);if(m){er.textContent=m;$("#zap").focus();return}
  if(!$("#ok").checked){er.textContent="Marque o aceite para receber o material.";return}
  if($("#site").value)return;
- var p=Object.assign({conc:"pcto",tipo:"lead",id:uid(),nome:$("#nome").value.trim(),zap:z,cidade:$("#cid").value.trim(),origem:origem},R);
+ if(CONF!==z){CONF=z;er.innerHTML='<span class="cf">O seu WhatsApp é <b>'+fone(z)+'</b>? Se estiver certo, toque em confirmar.</span>';$("#env").textContent="Confirmar e liberar";return}
+ var p=Object.assign({conc:"pcto",tipo:"lead",id:uid(),nome:nomeLimpo($("#nome").value),zap:z,cidade:$("#cid").value.trim(),v:2,origem:[UT.source,UT.medium].filter(Boolean).join("-").slice(0,80),utm:UT,utm1:get("utm1"),visitas:get("visitas")||1},R);
  var b=$("#env");b.disabled=true;b.textContent="Liberando...";set("lead",p);set("fila",p);A=p;
  var ir=function(){if(ir.f)return;ir.f=1;resultado();scrollTo(0,0)};envia(p).then(ir,ir);setTimeout(ir,6000)}
 function plano(a){var h=+a.horas,tot=h*360-60,pes=BL.map(function(b){return b[2]*(b[0]===a.dif?1.4:1)}),s=pes.reduce(function(x,y){return x+y});
  return BL.map(function(b,i){return[b[1],Math.round(tot*pes[i]/s/5)*5,b[0]===a.dif]}).concat([["Redação: uma por semana",60,false]])}
 function hm(m){return(m>=60?Math.floor(m/60)+"h":"")+(m%60?("0"+m%60).slice(m>=60?-2:(m%60>9?-2:-1))+(m<60?" min":""):"")}
 function resultado(){$("#lp").hidden=true;$("#fixo").className="fixo noprint";var r=$("#res"),a=A,n=esc(a.nome.split(" ")[0]);r.hidden=false;
- var fase={zero:"Como você está começando, use janeiro para a teoria básica e resolva poucas questões por dia.",outro:"Aproveite Português, Direito e raciocínio lógico do outro concurso e ponha o tempo novo em Informática e nas leis do Tocantins.",pcto:"Como você já estudava, confira o que mudou no edital e vá direto para questões."}[a.fase];
+ var fase={zero:"Como você está começando, use janeiro para a teoria básica e resolva poucas questões por dia.",ate6:"Termine a teoria básica em janeiro e já faça questões do que estudou.",ate12:"Aproveite o que já viu de Português, Direito e raciocínio lógico e ponha o tempo novo em Informática e nas leis do Tocantins.",mais12:"Você já tem base. Vá direto para questões e ponha a teoria só em Informática e nas leis do Tocantins."}[a.fase]||"Comece pela teoria básica e faça questões do que estudou.";
+ var medo={prazo:["Não dar tempo até a prova","Faltam "+dias()+" dias. Com "+a.horas+" h por dia, seis dias por semana, são cerca de "+Math.round(dias()*6/7*a.horas)+" horas de estudo. Dá para cobrir o que mais cai se você seguir a ordem de peso."],reprovar:["Estudar muito e não passar","Faça um simulado por semana a partir de 15/03 e compare com o mínimo de 40 pontos. Assim você corrige antes da prova, e não depois dela."],perdido:["Estudar errado e perder tempo","Siga a divisão desta página e marque cada tópico no edital verticalizado. O que não está no edital não entra no seu dia."],rotina:["Não dar conta com trabalho e família","Reserve o mesmo horário todo dia e deixe a matéria mais difícil para quando você rende mais. Nos dias cheios, faça só 25 minutos de questões."],taf:["Reprovar no teste físico","O teste vem só depois da prova e dos exames médicos. Comece agora com corrida e flexão três vezes por semana, com liberação médica."]}[a.medo];
+ var trab={dia:"Como você trabalha o dia todo, estude antes do trabalho ou logo depois do jantar e deixe o simulado para o fim de semana.",escala:"Como a sua rotina varia, monte a semana no domingo e use as folgas para teoria e redação.",nao:"Como você está com o dia livre, divida o estudo em dois turnos e descanse entre eles."}[a.trab];
  var sup={sim:"",curso:'<p class="sub" style="margin-top:14px">Sobre o seu curso: o diploma só é cobrado na posse. Veja se a sua formatura chega a tempo.</p>',nao:'<p class="sub" style="margin-top:14px">Atenção: o cargo exige diploma de nível superior na posse. Fale com a gente sobre concursos policiais de nível médio.</p>'}[a.sup];
  var msg="Olá! Sou "+a.nome+" e peguei o edital verticalizado da PCTO (Oficial Investigador). Quero conhecer a mentoria.";
  r.innerHTML='<div class="w"><h1>'+n+', seu material está liberado</h1><p class="sub" style="margin-top:14px;font-size:18px">Faltam '+dias()+' dias para a prova. Marque no verticalizado cada tópico estudado: ele guarda o seu progresso neste aparelho.</p>'+
  '<div class="noprint" style="max-width:460px"><a class="btn" href="'+VERT+'" target="_blank" rel="noopener">Abrir o edital verticalizado</a></div>'+
- '<div class="sec" style="margin-top:40px"><h2>Sua semana de estudo</h2><p class="sub" style="margin-top:12px">Divisão para '+a.horas+(a.horas==="4"?"h ou mais":"h")+' por dia, seis dias por semana, pelo número de questões de cada bloco'+(a.dif==="const"?"":". A sua dificuldade ganhou 40% a mais de peso")+'.</p><table>'+plano(a).map(function(x){return'<tr><td>'+(x[2]?'<b class="g">'+x[0]+'</b>':x[0])+'</td><td class="num" style="text-align:right">'+hm(x[1])+'</td></tr>'}).join("")+'</table>'+(a.dif==="const"?'<p class="sub" style="margin-top:14px">Para manter a constância, fixe o mesmo horário todo dia e comece com 25 minutos, mesmo nos dias ruins.</p>':'')+sup+'</div>'+
+ '<div class="sec" style="margin-top:40px"><h2>Sua semana de estudo</h2><p class="sub" style="margin-top:12px">Divisão para '+a.horas+(a.horas==="4"?"h ou mais":"h")+' por dia, seis dias por semana, pelo número de questões de cada bloco'+(a.dif==="const"?"":". A sua dificuldade ganhou 40% a mais de peso")+'.</p><table>'+plano(a).map(function(x){return'<tr><td>'+(x[2]?'<b class="g">'+x[0]+'</b>':x[0])+'</td><td class="num" style="text-align:right">'+hm(x[1])+'</td></tr>'}).join("")+'</table>'+(a.dif==="const"?'<p class="sub" style="margin-top:14px">Para manter a constância, fixe o mesmo horário todo dia e comece com 25 minutos, mesmo nos dias ruins.</p>':'')+(trab?'<p class="sub" style="margin-top:14px">'+trab+'</p>':'')+sup+'</div>'+(medo?'<div class="sec"><h2>Sobre o seu medo</h2><h3 class="g" style="margin-top:16px">'+medo[0]+'</h3><p class="sub" style="margin-top:8px">'+medo[1]+'</p></div>':'')+
  '<div class="sec"><h2>De hoje até a prova</h2><div class="tres"><div><h3>Até 14/02: base</h3><p>'+fase+' Faça a inscrição entre 11/01 e 01/02.</p></div><div><h3>15/02 a 14/03: questões</h3><p>Metade do tempo em questões do Cebraspe. Comece um caderno de erros e uma redação por semana.</p></div><div><h3>15/03 a 24/04: reta final</h3><p>Simulado semanal de 80 questões em 4h30, revisão dos erros e das leis do Tocantins.</p></div></div></div>'+
  '<div class="sec"><h2>Quer alguém montando isso com você?</h2><p class="sub" style="margin-top:12px">Na mentoria da MSP, o cronograma é feito para as suas horas e ajustado conforme o seu desempenho.</p><div class="noprint" style="max-width:460px"><a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg)+'">Falar com a MSP no WhatsApp</a><button class="btn sec2" id="pdf">Salvar minha divisão em PDF</button><button class="volta" id="nv">Refazer as perguntas</button></div></div></div>';
  $("#pdf").onclick=function(){print()};$("#nv").onclick=function(){set("lead",null);A=null;R={};passo=0;r.hidden=true;$("#lp").hidden=false;desenha();scrollTo(0,0);olha()}}
