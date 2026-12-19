@@ -1697,7 +1697,7 @@ function updateQ(tid, field, val) {
   if (answered > (parseInt(ts.questoes)||0)) setTS(tid,'questoes',answered);
   const totalForDisplay=Math.max(answered,parseInt(getTS(tid).questoes)||0),tpct=totalForDisplay>0&&answered>0?Math.round((ts.acertos||0)/totalForDisplay*100):null;
   document.getElementById('tot-'+tid).textContent=totalForDisplay>0?totalForDisplay:'—';
-  const p=document.getElementById('pct-'+tid); p.textContent=tpct!==null?tpct+'%':'—'; p.className='pct-pill '+pc(tpct,tot);
+  const p=document.getElementById('pct-'+tid); p.textContent=tpct!==null?tpct+'%':'—'; p.className='pct-pill '+pc(tpct,totalForDisplay);
   updateAll(); debouncedSave();
 }
 function setFilter(f,btn){curFilter=f;document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilter();}
