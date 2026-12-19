@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Como usar o Edital Verticalizado | PCTO</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#0c0b09;--card:#1a1712;--line:#332d22;--fg:#f3ecdd;--muted:#b3a88f;--gold:#d6ac4c;--hi:#f4d27c;--on:#1b1407}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:400 17px/1.5 Manrope,system-ui,sans-serif;padding:20px 16px 48px}main{max-width:520px;margin:auto}
+h1{font:800 40px/1 "Big Shoulders Display","Arial Narrow",sans-serif;color:var(--hi);text-wrap:balance}h2{font-size:19px;font-weight:800;margin:34px 0 10px}p{color:var(--muted);margin-top:10px}
+video{display:block;width:100%;max-height:82vh;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);background:#000;margin-top:20px;scroll-margin-top:12px}
+.btn{display:block;border-radius:10px;padding:16px 20px;background:var(--gold);color:var(--on);font-weight:800;text-align:center;text-decoration:none;margin-top:14px}.sec{background:none;color:var(--hi);border:1px solid var(--gold)}
+ol{list-style:none;padding:0}li button{display:flex;width:100%;gap:14px;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:600 17px/1.35 Manrope,system-ui,sans-serif;text-align:left;padding:14px 2px;cursor:pointer}li button span{color:var(--hi);font-variant-numeric:tabular-nums;min-width:44px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}</style></head><body><main>
+<h1>Como usar o seu Edital Verticalizado</h1><p>Assista com calma, pause quando quiser e faça junto. São 6 minutos e meio.</p>
+<video id="v" controls playsinline preload="none" poster="como-usar.jpg"><source src="como-usar.mp4" type="video/mp4">O seu navegador não toca este vídeo. Use o guia em PDF, logo abaixo.</video>
+<a class="btn" href="../">Abrir o meu edital</a><a class="btn sec" href="guia-como-usar.pdf" target="_blank" rel="noopener">Ver o passo a passo em PDF</a>
+<h2>Ir direto para uma parte</h2><ol id="l"></ol></main>
+<script>var T=[[37,"Como entrar"],[96,"A primeira tela"],[118,"O menu"],[146,"O edital"],[193,"O cronômetro"],[244,"Esqueci de ligar o cronômetro"],[263,"As revisões"],[280,"Histórico e desempenho"],[303,"A constância"],[315,"Não perca o seu progresso"],[351,"O seu dia a dia"],[375,"Precisa de ajuda?"]],v=document.getElementById("v");
+document.getElementById("l").innerHTML=T.map(function(t){return'<li><button type="button" data-t="'+t[0]+'"><span>'+Math.floor(t[0]/60)+":"+("0"+t[0]%60).slice(-2)+"</span>"+t[1]+"</button></li>"}).join("");
+document.getElementById("l").onclick=function(e){var b=e.target.closest("button");if(!b)return;var s=+b.dataset.t,ir=function(){v.currentTime=s};v.scrollIntoView({block:"start"});if(v.readyState)ir();else v.addEventListener("loadedmetadata",ir,{once:true});v.play().catch(function(){})};</script></body></html>
